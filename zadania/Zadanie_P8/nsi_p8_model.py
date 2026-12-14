@@ -18,6 +18,8 @@ from scipy.optimize import curve_fit
 
 KATALOG = Path(__file__).resolve().parent
 CSV_PATH = KATALOG / "usterki_historyczne.csv"
+if not CSV_PATH.exists():
+    CSV_PATH = KATALOG.parent / "usterki_historyczne.csv"
 WYKRES_PATH = KATALOG / "wykres_goel_okumoto.png"
 
 

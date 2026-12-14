@@ -8,9 +8,17 @@ Retry i circuit breaker są na zewnątrz, tak jak w szkicu z instrukcji.
 from __future__ import annotations
 
 import random
+import sys
 import time
 from decimal import Decimal
+from pathlib import Path
 from unittest.mock import patch
+
+_KORZEN = Path(__file__).resolve().parents[2]
+_ZADANIA = Path(__file__).resolve().parents[1]
+for _sciezka in (_ZADANIA, _KORZEN):
+    if str(_sciezka) not in sys.path:
+        sys.path.insert(0, str(_sciezka))
 
 from zespol_G import BankSystem, ProcesorNiedostepny, ZewnetrznyProcesor
 
